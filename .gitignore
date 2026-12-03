@@ -1,0 +1,18 @@
+# Virtual Environment
+.venv/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Jupyter Checkpoint
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+.venv/
+Fotos NTU/
+Hasil/cache_citra_256.npz

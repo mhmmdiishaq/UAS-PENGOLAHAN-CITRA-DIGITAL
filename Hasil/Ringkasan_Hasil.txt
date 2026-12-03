@@ -1,0 +1,56 @@
+RINGKASAN HASIL EKSPERIMEN (RASIO 80:20, SELURUH DATASET)
+Total citra        : 700  | latih 560 | uji 140
+Foto tidak ditemukan: 0
+
+TABEL 1 — Distribusi data
+split          latih  uji  jumlah
+kelas rentang                    
+1     200-320    112   28     140
+2     320-440    112   28     140
+3     440-560    112   28     140
+4     560-680    112   28     140
+5     680-800    112   28     140
+Total            560  140     700
+
+TABEL 4 — Hasil seluruh skenario (%)
+Kode | Fitur | Pohon | CV Acc | Acc uji | Precision | Recall | F1-macro
+S1 | Histogram | 50 | 95,71 | 97,14 | 97,24 | 97,14 | 97,14
+S2 | Histogram | 100 | 95,36 | 97,14 | 97,24 | 97,14 | 97,14
+S3 | Histogram | 200 | 96,25 | 96,43 | 96,58 | 96,43 | 96,42
+S4 | HSV | 50 | 99,11 | 98,57 | 98,67 | 98,57 | 98,57
+S5 | HSV | 100 | 98,93 | 98,57 | 98,67 | 98,57 | 98,57
+S6 | HSV | 200 | 98,93 | 98,57 | 98,67 | 98,57 | 98,57
+S7 | Histogram + HSV | 50 | 98,75 | 98,57 | 98,67 | 98,57 | 98,57
+S8 | Histogram + HSV | 100 | 98,75 | 98,57 | 98,67 | 98,57 | 98,57
+S9 | Histogram + HSV | 200 | 98,75 | 98,57 | 98,67 | 98,57 | 98,57
+
+TABEL 5 — Rata-rata per fitur (%)  [Acc uji | CV]
+Histogram | 96,90 | 95,77
+HSV | 98,57 | 98,99
+Histogram + HSV | 98,57 | 98,75
+
+SKENARIO TERBAIK: S4 — HSV, 50 pohon
+CV = 99,11% | Acc uji = 98,57% | F1-macro = 0,9857
+
+TABEL 6 — Classification report skenario terbaik
+                   precision  recall  f1-score  support
+Kelas 1 (200-320)       1.00    1.00      1.00    28.00
+Kelas 2 (320-440)       1.00    1.00      1.00    28.00
+Kelas 3 (440-560)       1.00    0.93      0.96    28.00
+Kelas 4 (560-680)       0.93    1.00      0.97    28.00
+Kelas 5 (680-800)       1.00    1.00      1.00    28.00
+accuracy                0.99    0.99      0.99     0.99
+macro avg               0.99    0.99      0.99   140.00
+weighted avg            0.99    0.99      0.99   140.00
+
+CONFUSION MATRIX (baris = aktual, kolom = prediksi)
+                   Kelas 1 (200-320)  Kelas 2 (320-440)  Kelas 3 (440-560)  Kelas 4 (560-680)  Kelas 5 (680-800)
+Kelas 1 (200-320)                 28                  0                  0                  0                  0
+Kelas 2 (320-440)                  0                 28                  0                  0                  0
+Kelas 3 (440-560)                  0                  0                 26                  2                  0
+Kelas 4 (560-680)                  0                  0                  0                 28                  0
+Kelas 5 (680-800)                  0                  0                  0                  0                 28
+
+Kelas tersulit: Kelas 3 (recall 0,93) | termudah: Kelas 1 (recall 1,00)
+Kesalahan terbanyak (jumlah, aktual -> prediksi): [(np.int64(2), np.int64(3), np.int64(4))]
+Akurasi baseline S8 (Histogram + HSV, 100 pohon) = 98,57%

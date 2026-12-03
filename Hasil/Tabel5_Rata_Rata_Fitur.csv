@@ -1,0 +1,4 @@
+Fitur,Acc (uji),CV Acc (latih)
+Histogram,0.969,0.9577
+HSV,0.9857,0.9899
+Histogram + HSV,0.9857,0.9875
